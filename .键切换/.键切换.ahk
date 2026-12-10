@@ -33,40 +33,10 @@ SetTimer, CloseWelcome, -3000
 ; 单实例运行
 #SingleInstance Force
 
-; 初始化变量
-isSwitcherActive := false
-
 ; 主切换热键
 *NumpadDot::
-    if (!isSwitcherActive) {
-        Send {Alt down}{Tab}
-        isSwitcherActive := true
-        ; 激活相关热键
-        Hotkey, *~LButton, HandleLButton, On
-        Hotkey, *~Enter, HandleEnter, On
-        Hotkey, *~NumpadEnter, HandleNumpadEnter, On
-        Send {Enter}
-        ReleaseAlt()
-    } else {
-        ReleaseAlt()
-    }
-return
-
-ReleaseAlt() {
-	sleep,200
-    global isSwitcherActive
-    Send {Alt up}
-    isSwitcherActive := false
-    ; 禁用相关热键
-    Hotkey, *~LButton, Off
-    Hotkey, *~Enter, Off
-    Hotkey, *~NumpadEnter, Off
-}
-
-HandleLButton:
-HandleEnter:
-HandleNumpadEnter:
-    ReleaseAlt()
+    SendInput !{Tab}
+    KeyWait, NumpadDot
 return
 
 
