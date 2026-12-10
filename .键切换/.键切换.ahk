@@ -1,4 +1,7 @@
-﻿#NoEnv
+﻿#KeyHistory 500
+#InstallMouseHook
+
+#NoEnv
 
 
 
